@@ -31,9 +31,11 @@
 
   // Persistent State
   const STORAGE_KEY = 'evanus_tourism_state_v2';
+  const THEME_STORAGE_KEY = 'evanus_theme';
   const defaultState = {
     city: 'Hồ Chí Minh',
     lang: 'VI',
+    theme: 'light',
     savedIds: ['nha-trang', 'phu-quoc'],
     aiDestinations: ['buon-ma-thuot', 'da-lat', 'nha-trang'],
     bookings: [],
@@ -49,6 +51,12 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        parsed.theme = storedTheme;
+      } else if (parsed.theme !== 'dark') {
+        parsed.theme = 'light';
+      }
       if (!DATA.regions.some((r) => r.id === parsed.activeRegion)) {
         parsed.activeRegion = defaultState.activeRegion;
       }
@@ -63,8 +71,47 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(THEME_STORAGE_KEY, state.theme);
     } catch {}
   }
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    const root = document.documentElement;
+    if (isDark) {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+
+    const desktopBtn = document.getElementById('btn-theme-toggle');
+    const desktopLabel = document.getElementById('theme-toggle-label');
+    if (desktopBtn) {
+      desktopBtn.setAttribute('aria-pressed', String(isDark));
+      desktopBtn.setAttribute('aria-label', isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối');
+    }
+    if (desktopLabel) {
+      desktopLabel.textContent = isDark ? 'Sáng' : 'Tối';
+    }
+
+    const mobileBtn = document.getElementById('btn-mobile-theme-toggle');
+    const mobileLabel = document.getElementById('mobile-theme-toggle-label');
+    if (mobileBtn) {
+      mobileBtn.setAttribute('aria-pressed', String(isDark));
+      mobileBtn.setAttribute('aria-label', isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối');
+    }
+    if (mobileLabel) {
+      mobileLabel.textContent = isDark ? 'Chế độ sáng' : 'Chế độ tối';
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(state.theme);
+    saveState();
+    showToast(state.theme === 'dark' ? 'Đã bật Chế độ Tối' : 'Đã bật Chế độ Sáng');
+  }
+  window.toggleTheme = toggleTheme;
 
   // Toast helper
   function showToast(msg) {
@@ -154,7 +201,11 @@
   }
 
   function initHeader() {
+    applyTheme(state.theme);
     updateHeaderBadges();
+
+    document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleTheme);
+    document.getElementById('btn-mobile-theme-toggle')?.addEventListener('click', toggleTheme);
 
     // City / Weather dropdown
     const locBtn = document.getElementById('btn-location-toggle');
@@ -1009,6 +1060,31 @@
           <p style="font-family:var(--font-serif);font-size:17px;max-width:900px;color:var(--hv-ink);">${dest.about}</p>
         </section>
 
+        ${
+          Array.isArray(dest.gallery) && dest.gallery.length
+            ? `
+        <section class="hv-section" style="padding-top:0;">
+          <div class="hv-section-header">
+            <h2 class="hv-h2">Hình ảnh nổi bật tại ${dest.name}</h2>
+            <span style="font-size:13px;color:var(--hv-muted);font-weight:600;">Nhấp vào ảnh để xem kích thước lớn</span>
+          </div>
+          <div class="dest-gallery-grid">
+            ${dest.gallery
+              .map(
+                (item) => `
+              <button type="button" class="dest-gallery-card" onclick="window.openPhotoModal('${escapeHtml(item.src)}', '${escapeHtml(item.caption)}')">
+                <div class="dest-gallery-media">
+                  <img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy" onerror="handleImgError(this)">
+                </div>
+                <div class="dest-gallery-caption">${escapeHtml(item.caption)}</div>
+              </button>`
+              )
+              .join('')}
+          </div>
+        </section>`
+            : ''
+        }
+
         <section class="hv-section" style="padding-top:0;">
           <div class="three-col-grid">
             <div class="info-card">
@@ -1343,7 +1419,7 @@
                 <h2 style="margin:0 0 6px;font-family:var(--font-display);color:var(--hv-yellow);">🤖 Trợ lý AI Lập hành trình Thông minh</h2>
                 <p style="margin:0;opacity:0.92;">Tạo lịch trình du lịch Việt Nam chi tiết từng ngày theo số ngày, ngân sách và phong cách của bạn.</p>
               </div>
-              <a href="#/ai-planner" class="hero-cta" style="background:#ffffff;color:var(--hv-red);border-color:#ffffff;">Tạo lịch trình ngay →</a>
+              <a href="#/ai-planner" class="hero-cta" style="background:#ffffff;color:#066bbb;border-color:#ffffff;">Tạo lịch trình ngay →</a>
             </div>
           </div>
 
@@ -1797,6 +1873,16 @@
       closeAllPopovers();
     }
   });
+
+  window.openPhotoModal = function (src, caption) {
+    openModal(
+      `
+      <img src="${src}" alt="${escapeHtml(caption)}" style="width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:var(--hv-bg);" onerror="handleImgError(this)">
+      <p style="margin:14px 0 0;font-size:15px;font-weight:600;color:var(--hv-ink);text-align:center;">${escapeHtml(caption)}</p>
+    `,
+      true
+    );
+  };
 
   window.openAuthModal = function (mode) {
     const isReg = mode === 'register';

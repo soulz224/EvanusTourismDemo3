@@ -57,8 +57,8 @@ window.renderVietnamSvgMap = function renderVietnamSvgMap(containerEl, activeReg
     <svg viewBox="0 0 288 442" class="vietnam-svg-map" role="img" aria-label="Bản đồ địa lý tương tác tuyến tour Nam Trung Bộ, Tây Nguyên và Miền Nam">
       <defs>
         <radialGradient id="seaGlow" cx="50%" cy="50%" r="60%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
-          <stop offset="100%" stop-color="#dfeef7" stop-opacity="0.2" />
+          <stop offset="0%" class="map-sea-glow-start" stop-opacity="0.7" />
+          <stop offset="100%" class="map-sea-glow-end" stop-opacity="0.2" />
         </radialGradient>
       </defs>
       <circle cx="144" cy="221" r="205" fill="url(#seaGlow)"></circle>

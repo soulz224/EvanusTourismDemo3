@@ -7,7 +7,7 @@ window.VN_DATA = {
     phone: '0924108708',
     phoneDisplay: '0924 108 708',
     zalo: '0924108708',
-    facebook: 'https://www.facebook.com/',
+    facebook: 'https://www.facebook.com/evanustourismsolutions',
     instagram: 'https://www.instagram.com/'
   },
 
@@ -46,7 +46,7 @@ window.VN_DATA = {
       subtitle: 'Hành trình kết nối thủ phủ cà phê Đắk Lắk, cao nguyên hoa Đà Lạt và vịnh biển Nha Trang tuyệt đẹp.',
       ctaLabel: 'Xem lịch trình',
       ctaRoute: '#/lich-trinh',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2026-11/e-dongnai-1920x560_0.jpg?itok=N6YcFMQc'
+      image: './images/nha-trang-vinh-bien.jpg'
     },
     {
       id: 'slide-4',
@@ -76,11 +76,11 @@ window.VN_DATA = {
         { name: 'Quảng Ngãi', slug: 'nha-trang' }
       ],
       gallery: [
-        './da_lat_edited.jpg',
-        'https://images.vietnam.travel/styles/card_wide_1200w/s3/2026-11/e-dongnai-1920x560_0.jpg?itok=N6YcFMQc',
-        'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
-        'https://images.vietnam.travel/styles/card_wide_1200w/s3/2021-05/Phu%20Quoc%20Travel%20Guide%20Vietnam%20Tourism_0.jpg?itok=rcWRzuk1',
-        'https://images.vietnam.travel/styles/card_wide_1200w/s3/2026-10/2d220d16866e6b2d01e5289ff9c34d7e68ebadec.jpg?itok=Y1a04p2w'
+        './images/nha-trang-vinh-bien.jpg',
+        './images/da-lat-san-may.jpg',
+        './images/nha-trang-thap-tram-huong.webp',
+        './images/da-lat-quang-truong-lam-vien.jpg',
+        './images/nha-trang-thap-ba-ponagar.jpg'
       ]
     },
     {
@@ -131,7 +131,13 @@ window.VN_DATA = {
       regionId: 'nam-trung-bo-tay-nguyen',
       regionName: 'Nam Trung Bộ & Tây Nguyên',
       isTop: true,
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
+      image: './images/nha-trang-vinh-bien.jpg',
+      gallery: [
+        { src: './images/nha-trang-vinh-bien.jpg', caption: 'Toàn cảnh Vịnh Nha Trang xanh ngọc bích nhìn từ trên cao' },
+        { src: './images/nha-trang-thap-tram-huong.webp', caption: 'Tháp Trầm Hương & cung đường biển Trần Phú sầm uất' },
+        { src: './images/nha-trang-thap-ba-ponagar.jpg', caption: 'Quần thể di tích Tháp Bà Ponagar cổ kính bên sông Cái' },
+        { src: './images/nha-trang-binh-minh.jpg', caption: 'Đón bình minh rực rỡ trên bãi biển Nha Trang' }
+      ],
       tagline: 'Thành phố biển quyến rũ bậc nhất Nam Trung Bộ với vịnh Nha Trang xanh ngọc, Tháp Bà Ponagar cổ kính và tổ hợp giải trí Hòn Tre.',
       bestTime: 'Tháng 1 – Tháng 9 (nắng đẹp, biển lặng trong xanh, lý tưởng lặn ngắm san hô).',
       weather: 'Khí hậu ôn hòa 25°C – 29°C, hơn 300 ngày nắng mỗi năm.',
@@ -175,7 +181,15 @@ window.VN_DATA = {
       regionId: 'nam-trung-bo-tay-nguyen',
       regionName: 'Nam Trung Bộ & Tây Nguyên',
       isTop: true,
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-san-may.jpg',
+      gallery: [
+        { src: './images/da-lat-quang-truong-lam-vien.jpg', caption: 'Quảng trường Lâm Viên & Bông hoa Dã Quỳ bên Hồ Xuân Hương' },
+        { src: './images/da-lat-ho-tuyen-lam.jpg', caption: 'Hồ Tuyền Lâm xanh ngắt giữa rừng thông đại ngàn' },
+        { src: './images/da-lat-nha-tho-con-ga.jpg', caption: 'Nhà thờ Con Gà — dấu ấn kiến trúc Pháp cổ kính giữa lòng Đà Lạt' },
+        { src: './images/da-lat-toan-canh.jpg', caption: 'Toàn cảnh thành phố Đà Lạt thơ mộng trong nắng sớm cao nguyên' },
+        { src: './images/da-lat-thung-lung-tinh-yeu.webp', caption: 'Thung Lũng Tình Yêu xanh mát giữa đồi thông Đà Lạt' },
+        { src: './images/da-lat-san-may.jpg', caption: 'Bình minh săn mây bồng bềnh trên phố núi Đà Lạt' }
+      ],
       tagline: 'Thành phố ngàn hoa giữa cao nguyên Lâm Viên sương mù, nổi tiếng với rừng thông, kiến trúc Pháp cổ và khí hậu ôn hòa quanh năm.',
       bestTime: 'Tháng 10 – Tháng 4 (mùa hoa dã quỳ, mai anh đào và nắng vàng se lạnh).',
       weather: 'Se lạnh dễ chịu 15°C – 22°C quanh năm.',
@@ -322,7 +336,7 @@ window.VN_DATA = {
       title: 'Biển & Đảo Phương Nam',
       desc: 'Làn nước ngọc bích tại vịnh Nha Trang, bãi cát trắng mịn Đảo Ngọc Phú Quốc, Vũng Tàu và quần đảo Côn Đảo hoang sơ.',
       highlight: 'Nha Trang, Phú Quốc, Vũng Tàu, Hồ Tràm, Côn Đảo.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2021-05/Phu%20Quoc%20Travel%20Guide%20Vietnam%20Tourism_0.jpg?itok=rcWRzuk1',
+      image: './images/nha-trang-binh-minh.jpg',
       topic: 'beaches'
     },
     {
@@ -340,7 +354,7 @@ window.VN_DATA = {
       title: 'Văn hóa Bản địa & Di sản',
       desc: 'Không gian Cồng chiêng Tây Nguyên, tháp Chăm Ponagar Nha Trang, chợ nổi Cái Răng Cần Thơ và kiến trúc Sài Gòn xưa.',
       highlight: 'Buôn Ma Thuột, Nha Trang, TP.HCM, Cần Thơ.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2021-05/Can%20Tho%20Travel%20Guide%20Vietnam%20Tourism_2.jpg?itok=AZCO2a2P',
+      image: './images/nha-trang-thap-ba-ponagar.jpg',
       topic: 'culture'
     },
     {
@@ -358,7 +372,7 @@ window.VN_DATA = {
       title: 'Nghỉ dưỡng & Chăm sóc sức khỏe',
       desc: 'Tắm bùn khoáng nóng Nha Trang, suối khoáng nóng Bình Châu (Vũng Tàu) và thiền định thư giãn giữa rừng thông Đà Lạt.',
       highlight: 'I-Resort Nha Trang, Bình Châu, Retreat Hồ Tuyền Lâm.',
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-ho-tuyen-lam.jpg',
       topic: 'wellness'
     },
     {
@@ -376,7 +390,7 @@ window.VN_DATA = {
       title: 'Gia đình & Trẻ em',
       desc: 'Kỳ nghỉ gắn kết mọi thế hệ tại VinWonders Nha Trang, Safari Phú Quốc, công viên nước và trải nghiệm miệt vườn Cần Thơ.',
       highlight: 'VinWonders Nha Trang, Safari Phú Quốc, Miệt vườn Cửu Long.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
+      image: './images/nha-trang-thap-tram-huong.webp',
       topic: 'family'
     },
     {
@@ -385,7 +399,7 @@ window.VN_DATA = {
       title: 'Resort & Du thuyền Cao cấp',
       desc: 'Biệt thự biển riêng tư tại vịnh Ninh Vân Nha Trang, Hồ Tràm Vũng Tàu, Bãi Khem Phú Quốc và du thuyền sông Sài Gòn.',
       highlight: 'Vịnh Ninh Vân, Hồ Tràm, Bãi Khem Phú Quốc.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2017-06/visitvietnam-3.jpg?itok=76-AgMhI',
+      image: './images/nha-trang-vinh-bien.jpg',
       topic: 'luxury'
     },
     {
@@ -394,7 +408,7 @@ window.VN_DATA = {
       title: 'Đô thị & Mua sắm',
       desc: 'Nhịp sống sôi động tại TP. Hồ Chí Minh, chợ đêm Đà Lạt, chợ đêm Dinh Cậu Phú Quốc và phố biển Vũng Tàu.',
       highlight: 'TP. Hồ Chí Minh, Vũng Tàu, Nha Trang, Đà Lạt.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2017-07/vietnam-tourism-4.jpg?itok=sxkNfdns',
+      image: './images/da-lat-quang-truong-lam-vien.jpg',
       topic: 'cities'
     },
     {
@@ -403,7 +417,7 @@ window.VN_DATA = {
       title: 'Golf & Giải trí',
       desc: 'Trải nghiệm các sân golf hàng đầu phía Nam tại Hồ Tràm (Vũng Tàu), Đà Lạt Palace, KN Golf Links Cam Ranh và Phú Quốc.',
       highlight: 'The Bluffs Hồ Tràm, Đà Lạt, Cam Ranh, Phú Quốc.',
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-toan-canh.jpg',
       topic: 'golf'
     }
   ],
@@ -417,7 +431,7 @@ window.VN_DATA = {
       group: 'highlights',
       region: 'nam-trung-bo-tay-nguyen',
       location: 'Nha Trang · Đà Lạt',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
+      image: './images/nha-trang-thap-tram-huong.webp',
       content: 'Buổi sáng tắm biển và lặn ngắm san hô tại vịnh Nha Trang, buổi chiều tận hưởng không khí se lạnh 18°C giữa rừng thông Đà Lạt — sự tương phản khí hậu tuyệt vời trong một hành trình.'
     },
     {
@@ -439,7 +453,7 @@ window.VN_DATA = {
       group: 'highlights',
       region: 'nam-trung-bo-tay-nguyen',
       location: 'Đà Lạt, Lâm Đồng',
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-san-may.jpg',
       content: 'Nằm ở độ cao hơn 1.600m tại Cầu Đất, nhà máy chè xây dựng từ năm 1927 cùng những đồi chè xanh mướt là điểm dừng chân không thể bỏ lỡ khi đến Đà Lạt.'
     },
     {
@@ -505,7 +519,7 @@ window.VN_DATA = {
       group: 'vacations',
       region: 'nam-trung-bo-tay-nguyen',
       location: 'Đà Lạt, Lâm Đồng',
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-ho-tuyen-lam.jpg',
       content: 'Các khu retreat ven hồ Tuyền Lâm mang lại không gian tĩnh lặng tuyệt đối cho hành trình chữa lành và cân bằng cuộc sống.'
     },
     {
@@ -516,7 +530,7 @@ window.VN_DATA = {
       group: 'vacations',
       region: 'dong-nam-bo',
       location: 'Hồ Tràm · Cam Ranh · Đà Lạt',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2026-11/e-dongnai-1920x560_0.jpg?itok=N6YcFMQc',
+      image: './images/da-lat-toan-canh.jpg',
       content: 'The Bluffs Grand Ho Tram Strip, KN Golf Links Cam Ranh và Dalat Palace Golf Club là những điểm hẹn lý tưởng cho giới golfer phía Nam.'
     }
   ],
@@ -530,7 +544,7 @@ window.VN_DATA = {
       duration: '4 ngày / 3 đêm',
       highlight: 'Kết hợp trọn vẹn kỳ nghỉ biển đảo Khánh Hòa và cao nguyên se lạnh Đà Lạt.',
       desc: 'Tuyến tour bán chạy hàng đầu tại EVANUS đưa bạn từ nắng vàng vịnh Nha Trang lên thành phố ngàn hoa sương mù.',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
+      image: './images/nha-trang-binh-minh.jpg',
       pdfName: 'NhaTrang_DaLat_EVANUS.pdf',
       days: [
         'Ngày 1: Đến Nha Trang – Tắm biển Trần Phú, tham quan Tháp Bà Ponagar và tắm bùn khoáng nóng.',
@@ -612,7 +626,7 @@ window.VN_DATA = {
       duration: '3 ngày / 2 đêm',
       highlight: 'Săn mây Cầu Đất, nghỉ dưỡng rừng thông hồ Tuyền Lâm và ẩm thực cao nguyên.',
       desc: 'Lịch trình thư giãn giữa rừng thông xanh mát, kết nối sâu sắc với thiên nhiên cao nguyên Lâm Viên.',
-      image: './da_lat_edited.jpg',
+      image: './images/da-lat-thung-lung-tinh-yeu.webp',
       pdfName: 'DaLat_Green_EVANUS.pdf',
       days: [
         'Ngày 1: Đến Đà Lạt – Nghỉ tại resort bên hồ Tuyền Lâm, đi dạo rừng thông.',
@@ -638,7 +652,7 @@ window.VN_DATA = {
       id: 'hotels',
       label: 'Khách sạn',
       cta: 'Tìm phòng',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp',
+      image: './images/nha-trang-vinh-bien.jpg',
       items: [
         { name: 'Vinpearl Resort & Spa Nha Trang Bay 5★', detail: 'Đảo Hòn Tre · Bãi biển riêng · Ăn sáng buffet', price: '3.200.000₫/đêm' },
         { name: 'JW Marriott Phu Quoc Emerald Bay 5★', detail: 'Bãi Khem · Nghỉ dưỡng đẳng cấp quốc tế', price: '6.800.000₫/đêm' },
@@ -649,7 +663,7 @@ window.VN_DATA = {
       id: 'tours',
       label: 'Tour',
       cta: 'Xem tour',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2021-05/Phu%20Quoc%20Travel%20Guide%20Vietnam%20Tourism_0.jpg?itok=rcWRzuk1',
+      image: './images/nha-trang-thap-ba-ponagar.jpg',
       items: [
         { name: 'Tour Nha Trang – Đà Lạt 4N3Đ trọn gói từ TP.HCM / Đắk Lắk', detail: 'Xe du lịch đời mới, khách sạn 4★, vé tham quan đầy đủ', price: '3.890.000₫' },
         { name: 'Tour Chợ nổi Cái Răng Cần Thơ – Đất Mũi Cà Mau 3N2Đ', detail: 'Thuyền riêng, ăn sáng trên sông, đặc sản cua Cà Mau', price: '2.790.000₫' },
@@ -678,7 +692,7 @@ window.VN_DATA = {
       desc: 'Áp dụng cho đặt phòng từ 2 đêm trở lên, tặng kèm bữa sáng buffet và đưa đón sân bay.',
       code: 'EVANUS25',
       valid: 'Đến 31/12/2026',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2021-05/Phu%20Quoc%20Travel%20Guide%20Vietnam%20Tourism_0.jpg?itok=rcWRzuk1'
+      image: './images/nha-trang-binh-minh.jpg'
     },
     {
       id: 'of-2',
@@ -688,7 +702,7 @@ window.VN_DATA = {
       desc: 'Giảm ngay 300.000₫/khách khi đặt tour trọn gói tại EVANUS Tourism Solution.',
       code: 'EVANUSTOUR',
       valid: 'Đến 30/12/2026',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2026-11/e-dongnai-1920x560_0.jpg?itok=N6YcFMQc'
+      image: './images/nha-trang-thap-ba-ponagar.jpg'
     },
     {
       id: 'of-3',
@@ -708,7 +722,7 @@ window.VN_DATA = {
       desc: 'Giảm ngay 250.000₫ khi đặt combo vé máy bay + khách sạn tại EVANUS.',
       code: 'FLYEVANUS',
       valid: 'Đến 15/12/2026',
-      image: 'https://images.vietnam.travel/styles/card_wide_1200w/s3/2018-10/danang%20travel%20guide.jpg?itok=GirnBHLp'
+      image: './images/nha-trang-thap-tram-huong.webp'
     },
     {
       id: 'of-5',
@@ -718,7 +732,7 @@ window.VN_DATA = {
       desc: 'Đưa đón tận nơi tại TP.HCM và Đắk Lắk với dàn xe Limousine đời mới.',
       code: 'MOVEEVANUS',
       valid: 'Đến 31/12/2026',
-      image: './da_lat_edited.jpg'
+      image: './images/da-lat-nha-tho-con-ga.jpg'
     }
   ],
 
