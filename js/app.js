@@ -174,6 +174,7 @@
     if (weatherText) weatherText.textContent = `${cityObj.name.toUpperCase()} ${cityObj.temp}`;
 
     const authBox = document.getElementById('hdr-auth-box');
+    const mobileAuthBox = document.getElementById('mobile-auth-box');
     if (authBox) {
       if (state.user) {
         authBox.innerHTML = `
@@ -196,6 +197,39 @@
           <button class="btn-pill-red" type="button" onclick="window.openAuthModal('register')">Đăng ký</button>
           <button class="btn-pill-outline" type="button" onclick="window.openAuthModal('login')">Đăng nhập</button>
         `;
+      }
+    }
+    if (mobileAuthBox) {
+      if (state.user) {
+        mobileAuthBox.innerHTML = `
+          <button class="btn-pill-outline" id="btn-mobile-user-profile" type="button">
+            <span>👤 ${escapeHtml(state.user.name)}</span>
+          </button>
+          <button class="btn-pill-red" id="btn-mobile-logout" type="button">Đăng xuất</button>
+        `;
+        document.getElementById('btn-mobile-logout')?.addEventListener('click', () => {
+          state.user = null;
+          saveState();
+          updateHeaderBadges();
+          showToast('Đã đăng xuất tài khoản.');
+        });
+        document.getElementById('btn-mobile-user-profile')?.addEventListener('click', () => {
+          document.getElementById('mobile-drawer')?.classList.remove('is-open');
+          document.body.classList.remove('is-modal-open');
+          location.hash = '#/yeu-thich';
+        });
+      } else {
+        mobileAuthBox.innerHTML = `
+          <button class="btn-pill-red" type="button" data-mobile-auth="register">Đăng ký</button>
+          <button class="btn-pill-outline" type="button" data-mobile-auth="login">Đăng nhập</button>
+        `;
+        mobileAuthBox.querySelectorAll('[data-mobile-auth]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('mobile-drawer')?.classList.remove('is-open');
+            document.body.classList.remove('is-modal-open');
+            window.openAuthModal(btn.dataset.mobileAuth);
+          });
+        });
       }
     }
   }
@@ -325,13 +359,27 @@
     const mobileToggle = document.getElementById('btn-mobile-menu');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('btn-mobile-close');
-    mobileToggle?.addEventListener('click', () => mobileDrawer?.classList.add('is-open'));
-    mobileClose?.addEventListener('click', () => mobileDrawer?.classList.remove('is-open'));
+    const mobileSearchForm = document.getElementById('mobile-search-form');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
+
+    function setMobileDrawerOpen(open) {
+      mobileDrawer?.classList.toggle('is-open', open);
+      document.body.classList.toggle('is-modal-open', open);
+    }
+
+    mobileToggle?.addEventListener('click', () => setMobileDrawerOpen(true));
+    mobileClose?.addEventListener('click', () => setMobileDrawerOpen(false));
     mobileDrawer?.addEventListener('click', (e) => {
-      if (e.target === mobileDrawer) mobileDrawer.classList.remove('is-open');
+      if (e.target === mobileDrawer) setMobileDrawerOpen(false);
     });
     mobileDrawer?.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+      a.addEventListener('click', () => setMobileDrawerOpen(false));
+    });
+    mobileSearchForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = (mobileSearchInput?.value || '').trim();
+      setMobileDrawerOpen(false);
+      location.hash = `#/tim-kiem?s=${encodeURIComponent(q)}`;
     });
 
     // Click outside closes popovers
@@ -764,6 +812,24 @@
     document.querySelectorAll('[data-hero-dot]').forEach((d) => {
       d.addEventListener('click', () => goToSlide(Number(d.dataset.heroDot)));
     });
+    const heroCarouselEl = document.querySelector('.hero-carousel');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    heroCarouselEl?.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    heroCarouselEl?.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goToSlide(dx < 0 ? state.heroIndex + 1 : state.heroIndex - 1);
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => goToSlide(state.heroIndex + 1), 6500);
+      }
+    }, { passive: true });
     heroTimer = setInterval(() => goToSlide(state.heroIndex + 1), 6500);
 
     // Wire Home Trip Planner Bar
@@ -974,7 +1040,7 @@
           <a href="#/">🏠 Trang chủ</a> / <span class="current">Điểm đến</span>
         </nav>
         <div class="hv-section" style="padding-top:16px;">
-          <h1 class="hv-h2" style="font-size:44px;margin-bottom:10px;">Điểm đến tại Việt Nam</h1>
+          <h1 class="hv-h1" style="margin-bottom:10px;">Điểm đến tại Việt Nam</h1>
           <p class="hv-section-subtitle">
             ${provinceParam ? `Đang hiển thị điểm đến tại vùng chứa <strong>${escapeHtml(provinceParam)}</strong>. ` : ''}
             Lựa chọn vùng miền để khám phá các thành phố di sản, vịnh biển kỳ quan và cao nguyên lộng gió.
@@ -1308,7 +1374,7 @@
     app.innerHTML = `
       <div class="container">
         <nav class="breadcrumb"><a href="#/">🏠 Trang chủ</a> / <span class="current">Tìm kiếm</span></nav>
-        <h1 class="hv-h2" style="font-size:40px;margin:8px 0 6px;">Kết quả tìm kiếm</h1>
+        <h1 class="hv-h1" style="margin:8px 0 6px;">Kết quả tìm kiếm</h1>
         <p style="color:var(--hv-muted);margin-bottom:24px;">
           <strong>${allResults.length}</strong> kết quả tìm kiếm ${query ? `cho "<strong>${escapeHtml(query)}</strong>"` : 'trên toàn trang'}
         </p>
@@ -1339,8 +1405,8 @@
       box.innerHTML = list
         .map(
           (r) => `
-        <a href="${r.route}" class="itinerary-mini-card" style="margin-bottom:14px;grid-template-columns:160px 1fr;">
-          <img src="${r.image}" alt="${escapeHtml(r.title)}" style="width:160px;height:110px;" onerror="handleImgError(this)">
+        <a href="${r.route}" class="itinerary-mini-card search-result-card">
+          <img src="${r.image}" alt="${escapeHtml(r.title)}" onerror="handleImgError(this)">
           <div>
             <div style="font-size:11.5px;font-weight:700;color:var(--hv-red);text-transform:uppercase;margin-bottom:4px;">${r.typeLabel}</div>
             <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:20px;">${r.title}</h3>
@@ -1371,7 +1437,7 @@
       <div class="container">
         <nav class="breadcrumb"><a href="#/">🏠 Trang chủ</a> / <span class="current">Lên kế hoạch cho chuyến đi</span></nav>
         <div class="hv-section" style="padding-top:14px;">
-          <h1 class="hv-h2" style="font-size:44px;">Lên kế hoạch cho chuyến đi Việt Nam</h1>
+          <h1 class="hv-h1">Lên kế hoạch cho chuyến đi Việt Nam</h1>
           <p class="hv-section-subtitle">Mọi thông tin thiết yếu giúp hành trình khám phá Việt Nam của bạn thuận lợi, an toàn và trọn vẹn nhất.</p>
 
           <div class="two-col-grid" style="margin-bottom:28px;">
@@ -1379,7 +1445,7 @@
             <div class="booking-panel" id="visa">
               <h3 style="margin-top:0;font-family:var(--font-display);color:var(--hv-red);">🛂 Kiểm tra Yêu cầu Visa Việt Nam</h3>
               <p style="font-size:14px;color:var(--hv-muted);">Chọn quốc tịch của bạn để kiểm tra nhanh diện miễn thị thực hoặc e-Visa 90 ngày.</p>
-              <div style="display:flex;gap:10px;margin-bottom:14px;">
+              <div class="visa-check-row">
                 <select id="visa-country-select" class="form-control">
                   <option value="VN">Việt Nam (Công dân nội địa)</option>
                   <option value="JP">Nhật Bản / Hàn Quốc / Anh / Pháp / Đức / Ý / Tây Ban Nha</option>
@@ -1478,7 +1544,7 @@
       <div class="container">
         <nav class="breadcrumb"><a href="#/">🏠 Trang chủ</a> / <a href="#/ke-hoach">Lên kế hoạch</a> / <span class="current">AI Trip Planner</span></nav>
         <div class="hv-section" style="padding-top:12px;">
-          <h1 class="hv-h2" style="font-size:40px;">Công cụ lập kế hoạch chuyến đi AI thông minh</h1>
+          <h1 class="hv-h1">Công cụ lập kế hoạch chuyến đi AI thông minh</h1>
           <p class="hv-section-subtitle">Chọn điểm đến yêu thích, thời lượng và phong cách để tạo ngay lịch trình du lịch Việt Nam hoàn chỉnh.</p>
 
           <div class="booking-panel" style="margin-bottom:24px;">
@@ -1859,9 +1925,13 @@
     card?.classList.toggle('modal-card--wide', wide);
     modalBody.innerHTML = html;
     modalBackdrop.classList.add('is-open');
+    document.body.classList.add('is-modal-open');
   }
   function closeModal() {
     modalBackdrop?.classList.remove('is-open');
+    if (!document.getElementById('mobile-drawer')?.classList.contains('is-open')) {
+      document.body.classList.remove('is-modal-open');
+    }
   }
   document.getElementById('global-modal-close')?.addEventListener('click', closeModal);
   modalBackdrop?.addEventListener('click', (e) => {
@@ -1870,6 +1940,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
+      document.getElementById('mobile-drawer')?.classList.remove('is-open');
+      document.body.classList.remove('is-modal-open');
       closeAllPopovers();
     }
   });
@@ -2033,7 +2105,7 @@
     window.addEventListener('scroll', () => {
       if (!topBtn) return;
       topBtn.classList.toggle('is-visible', window.scrollY > 360);
-    });
+    }, { passive: true });
     topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
@@ -2041,6 +2113,10 @@
   // CLIENT-SIDE HASH ROUTER
   // ========================================================================
   function route() {
+    document.getElementById('mobile-drawer')?.classList.remove('is-open');
+    closeModal();
+    document.body.classList.remove('is-modal-open');
+
     const rawHash = location.hash || '#/';
     const clean = rawHash.replace(/^#/, '');
     const [pathPart, queryPart] = clean.split('?');

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>EVANUS Tourism Solution — Tour Du Lịch Nam Trung Bộ, Tây Nguyên &amp; Miền Nam</title>
   <meta name="description" content="Công ty TNHH Giải Pháp Du Lịch EVANUS chuyên tour Nha Trang, Buôn Ma Thuột, Đà Lạt, Vũng Tàu, TP. Hồ Chí Minh, Phú Quốc và Đồng bằng sông Cửu Long.">
   <script>
@@ -145,13 +145,19 @@
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-drawer-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <div class="mobile-drawer-header">
         <div class="mobile-drawer-logo-wrap">
           <img src="./logo-evanus.png" alt="EVANUS Tourism Solution" style="height:44px;width:auto;">
         </div>
-        <button type="button" id="btn-mobile-close" class="modal-close" style="position:static;">×</button>
+        <button type="button" id="btn-mobile-close" class="modal-close" style="position:static;" aria-label="Đóng menu">×</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
+      <form class="mobile-drawer-search" id="mobile-search-form" role="search">
+        <input type="search" id="mobile-search-input" class="mobile-search-input" placeholder="Tìm điểm đến, tour, trải nghiệm..." autocomplete="off" aria-label="Tìm kiếm">
+        <button type="submit" class="mobile-search-submit" aria-label="Tìm kiếm">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+      <div style="display:flex;flex-direction:column;gap:6px;">
         <a href="#/" class="hdr-popover-item">Trang chủ</a>
         <a href="#/diem-den" class="hdr-popover-item">Điểm đến</a>
         <a href="#/trai-nghiem" class="hdr-popover-item">Trải nghiệm</a>
@@ -161,6 +167,7 @@
         <a href="#/dat-chuyen-di" class="hdr-popover-item">Đặt chuyến đi của bạn</a>
         <a href="#/yeu-thich" class="hdr-popover-item">Yêu thích</a>
       </div>
+      <div class="mobile-auth-row" id="mobile-auth-box"></div>
       <div class="mobile-theme-row">
         <span>Giao diện hiển thị</span>
         <button type="button" class="theme-toggle-btn" id="btn-mobile-theme-toggle" aria-label="Chuyển sang chế độ tối" aria-pressed="false">
@@ -195,7 +202,7 @@
           Công ty TNHH Giải Pháp Du Lịch EVANUS (EVANUS Tourism Solution Co., Ltd) - Đối tác tin cậy cung cấp các tour du lịch trọn gói, nghỉ dưỡng cao cấp và giải pháp lữ hành chuyên nghiệp.
         </p>
         <div class="footer-contact-lines">
-          <div><strong>Trụ sở chính:</strong> Số 11 Lê Lai, TP. Buôn Ma Thuột, Đắk Lắk</div>
+          <div><strong>Trụ sở chính:</strong> Số 11 Lê Lai, Đắk Lắk</div>
           <div><strong>Hotline:</strong> <a href="tel:0924108708" class="footer-hotline">0924 108 708</a></div>
           <div><strong>Email:</strong> <a href="mailto:evanustourismsolution@gmail.com">evanustourismsolution@gmail.com</a></div>
         </div>
@@ -219,7 +226,7 @@
         <div class="footer-offices">
           <div class="footer-office-card">
             <div class="footer-office-title">Đắk Lắk (Trụ sở chính)</div>
-            <div class="footer-office-addr">Số 11 Lê Lai, TP. Buôn Ma Thuột, Đắk Lắk</div>
+            <div class="footer-office-addr">Số 11 Lê Lai, Đắk Lắk</div>
             <a href="tel:0924108708" class="footer-office-phone">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>0924 108 708</span>
@@ -227,7 +234,7 @@
           </div>
           <div class="footer-office-card">
             <div class="footer-office-title">Chi nhánh TP. Hồ Chí Minh</div>
-            <div class="footer-office-addr">879/66 Hương Lộ 2, Bình Trị Đông, Quận Bình Tân, TP.HCM</div>
+            <div class="footer-office-addr">879/66 Hương Lộ 2, Bình Trị Đông, TP.HCM</div>
             <a href="tel:0924108708" class="footer-office-phone">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>0924 108 708</span>
@@ -247,7 +254,6 @@
           <span class="pay-badge">Chuyển Khoản</span>
         </div>
         <div class="footer-trust-badges">
-          <span class="trust-badge trust-badge--green">Đã Thông Báo Bộ Công Thương</span>
           <span class="trust-badge trust-badge--gold">Top 10 Lữ Hành Uy Tín</span>
         </div>
       </div>

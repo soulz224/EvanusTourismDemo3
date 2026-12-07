@@ -170,6 +170,8 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -179,8 +181,18 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.is-modal-open {
+  overflow: hidden;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 img {
@@ -1129,6 +1141,15 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   margin-bottom: 24px;
 }
 
+.hv-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.2vw, 44px);
+  font-weight: 700;
+  color: var(--hv-red);
+  line-height: 1.18;
+}
+
 .hv-h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -1496,6 +1517,7 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 6px 2px 14px;
 }
@@ -2771,13 +2793,17 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  background: rgba(20, 16, 13, 0.5);
+  background: rgba(12, 22, 36, 0);
   z-index: 1050;
-  display: none;
+  visibility: hidden;
+  pointer-events: none;
+  transition: background-color 0.24s ease, visibility 0.24s ease;
 }
 
 .mobile-drawer.is-open {
-  display: block;
+  background: rgba(12, 22, 36, 0.52);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-drawer-panel {
@@ -2787,8 +2813,74 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   background: var(--surface-card);
   color: var(--hv-ink);
   border-right: 1px solid var(--hv-line);
-  padding: 20px;
+  padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transform: translateX(-100%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mobile-drawer.is-open .mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.mobile-drawer-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-search);
+  border: 1px solid var(--hv-line);
+  border-radius: var(--radius-pill);
+  padding: 4px 8px 4px 14px;
+  margin-bottom: 14px;
+}
+
+.mobile-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--hv-ink);
+  font-size: 16px;
+  outline: none;
+  padding: 6px 0;
+}
+
+.mobile-search-submit {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--btn-solid-bg);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mobile-auth-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hv-line);
+}
+
+.mobile-auth-row .btn-pill-red,
+.mobile-auth-row .btn-pill-outline {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 13px;
 }
 
 .mobile-theme-row {
@@ -2801,6 +2893,22 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--hv-ink);
+}
+
+.search-result-card {
+  margin-bottom: 14px;
+  grid-template-columns: 160px 1fr;
+}
+
+.search-result-card img {
+  width: 160px;
+  height: 110px;
+}
+
+.visa-check-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 /* ==========================================================================
@@ -2845,11 +2953,121 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   }
 }
 
+@media (max-width: 768px) {
+  /* Prevent iOS Safari auto-zoom on form focus */
+  input,
+  select,
+  textarea,
+  .form-control,
+  .planner-select,
+  .hdr-search-input,
+  .sidebar-search input {
+    font-size: 16px;
+  }
+
+  /* Compact bottom floating dock on mobile so it never covers hero/page text */
+  .floating-widgets {
+    left: 50%;
+    right: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 9999px;
+    background: rgba(12, 26, 46, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .float-contact-btn,
+  .float-top-btn {
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  }
+
+  .float-contact-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .zalo-text {
+    font-size: 12px;
+  }
+
+  .float-contact-tooltip {
+    display: none;
+  }
+
+  .float-top-btn:not(.is-visible) {
+    display: none;
+  }
+
+  .footer-bottom {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-card {
+    padding: 20px 16px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
 @media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Keep mobile header slim & single-row utility */
+  .hdr-notice {
+    display: none;
+  }
   .hdr-utility-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    min-height: 36px;
+    padding: 4px 0;
+  }
+  .hdr-utility-right {
+    width: 100%;
+  }
+  .hdr-location-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hdr-popover {
+    left: 0;
+    right: auto;
+    min-width: 220px;
+    max-width: calc(100vw - 32px);
+  }
+  .hdr-main {
+    padding: 8px 0;
+  }
+  .hdr-logo-img {
+    height: 42px;
+  }
+  html[data-theme="dark"] .hdr-logo-img {
+    height: 38px;
   }
   .hdr-search-wrap,
   .hdr-auth-desktop,
@@ -2858,13 +3076,95 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   }
   .theme-toggle-btn {
     padding: 0 9px;
+    height: 36px;
   }
+
+  /* Hero & Trip Planner on mobile */
   .hero-carousel {
-    height: 500px;
+    height: 430px;
   }
   .hero-slide {
-    padding: 20px 0 124px;
+    padding: 18px 0 88px;
   }
+  .hero-kicker {
+    font-size: 11px;
+    padding: 4px 11px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: clamp(24px, 6.8vw, 32px);
+    margin-bottom: 10px;
+  }
+  .hero-subtitle {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .hero-cta {
+    padding: 10px 20px;
+    font-size: 13.5px;
+  }
+  .hero-controls {
+    bottom: 52px;
+  }
+  .circle-arrow-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .trip-planner-wrap {
+    margin-top: -30px;
+    margin-bottom: 26px;
+  }
+  .trip-planner-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  /* Destination detail hero & summary card */
+  .breadcrumb {
+    padding: 12px 0 6px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .dest-hero {
+    min-height: 340px;
+  }
+  .dest-hero-content {
+    padding: 28px 0 56px;
+  }
+  .dest-hero-content h1 {
+    font-size: clamp(28px, 7.5vw, 38px);
+    margin-bottom: 10px;
+  }
+  .dest-hero-content p {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .dest-summary-card {
+    margin-top: -26px;
+    padding: 18px 16px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+  .dest-gallery-media {
+    height: 190px;
+  }
+
+  /* Sections & cards */
+  .hv-section {
+    padding: 28px 0;
+  }
+  .hv-section-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hv-h2 {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .hv-section-subtitle {
+    font-size: 14.5px;
+    margin: 6px 0 18px;
+  }
+
   .trip-planner-card,
   .destinations-grid,
   .archive-cards-grid,
@@ -2875,12 +3175,113 @@ html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
   .footer-main {
     grid-template-columns: 1fr;
   }
+
+  .region-explorer-grid {
+    padding: 16px;
+    gap: 20px;
+    border-radius: 18px;
+  }
+  .vietnam-map-box {
+    min-height: 270px;
+    padding: 44px 12px 12px;
+  }
+  .vietnam-svg-map {
+    max-width: 240px;
+    filter: none;
+  }
   .region-mosaic {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 170px 120px 120px;
+    grid-template-rows: 160px 110px 110px;
+    gap: 8px;
   }
   .mosaic-item--lead {
     grid-column: 1 / 3;
     grid-row: 1;
+  }
+  .region-info-title {
+    font-size: 22px;
+  }
+
+  .dest-card {
+    height: 235px;
+  }
+  .exp-card {
+    flex: 0 0 82%;
+    min-width: 240px;
+  }
+  .booking-poster-card {
+    flex: 0 0 74%;
+    min-width: 220px;
+    height: 265px;
+  }
+  .events-box {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .event-row {
+    padding: 12px;
+    gap: 14px;
+  }
+  .itinerary-featured {
+    min-height: 360px;
+  }
+  .itinerary-featured-content {
+    padding: 20px 16px;
+  }
+  .itinerary-featured-content h3 {
+    font-size: 23px;
+  }
+  .itinerary-mini-card {
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    padding: 10px;
+  }
+  .itinerary-mini-card img {
+    width: 96px;
+    height: 82px;
+  }
+  .search-result-card {
+    grid-template-columns: 96px 1fr;
+  }
+  .search-result-card img {
+    width: 96px;
+    height: 82px;
+  }
+  .booking-panel {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .visa-check-row {
+    flex-direction: column;
+  }
+  .footer-main {
+    padding: 36px 16px 28px;
+    gap: 26px;
+  }
+}
+
+@media (hover: none) {
+  .dest-card:hover img,
+  .exp-card:hover .exp-card-media img,
+  .booking-poster-card:hover img,
+  .mosaic-item:hover img,
+  .dest-gallery-card:hover .dest-gallery-media img,
+  .itinerary-featured:hover img {
+    transform: none;
+  }
+  .exp-card:hover,
+  .archive-card:hover,
+  .dest-gallery-card:hover,
+  .event-row:hover,
+  .float-contact-btn:hover {
+    transform: none;
+  }
+  .dest-card:active,
+  .exp-card:active,
+  .booking-poster-card:active,
+  .float-contact-btn:active,
+  .btn-pill-red:active,
+  .btn-pill-outline:active {
+    transform: scale(0.98);
   }
 }
